@@ -1,0 +1,48 @@
+{
+ "novel": {
+  "small": {
+   "matched": 51,
+   "bg": 44,
+   "bg_good": 37,
+   "bg_rate": 0.8627,
+   "misalign_rate": 0.7255
+  },
+  "medium": {
+   "matched": 427,
+   "bg": 303,
+   "bg_good": 181,
+   "bg_rate": 0.7096,
+   "misalign_rate": 0.4239
+  },
+  "large": {
+   "matched": 885,
+   "bg": 431,
+   "bg_good": 378,
+   "bg_rate": 0.487,
+   "misalign_rate": 0.4271
+  }
+ },
+ "base": {
+  "small": {
+   "matched": 436,
+   "bg": 155,
+   "bg_good": 141,
+   "bg_rate": 0.3555,
+   "misalign_rate": 0.3234
+  },
+  "medium": {
+   "matched": 3091,
+   "bg": 694,
+   "bg_good": 660,
+   "bg_rate": 0.2245,
+   "misalign_rate": 0.2135
+  },
+  "large": {
+   "matched": 6743,
+   "bg": 531,
+   "bg_good": 526,
+   "bg_rate": 0.0787,
+   "misalign_rate": 0.078
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "split": 1,
+  "novel_idx": [
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "n_mis": 37,
+  "n_fp": 189577,
+  "n_fp_predbg": 183641,
+  "n_base_pos": 8890,
+  "n_base_pos_correct": 8544,
+  "n_imgs": 4952,
+  "n_imgs_with_novel": 939,
+  "iou": 0.3,
+  "align_ok": false,
+  "align_delta": {
+    "mis": 1,
+    "fp": -3849
+  }
+}

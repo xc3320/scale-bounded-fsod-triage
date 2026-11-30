@@ -1,0 +1,706 @@
+{
+ "counts": {
+  "n_mis": 37,
+  "n_fp_pool": 189577,
+  "n_fp_predbg": 183641,
+  "n_imgs": 4952
+ },
+ "margin": {
+  "mean": -11.214058876037598,
+  "median": -10.747123718261719,
+  "min": -22.592683792114258,
+  "max": -1.4139056205749512,
+  "q": [
+   -18.15,
+   -15.38,
+   -10.75,
+   -6.68,
+   -4.5
+  ],
+  "n_pos": 0,
+  "n_gt_005": 0
+ },
+ "auroc": {
+  "logit_margin_novel": {
+   "full_pool": 0.7111,
+   "conditional": 0.7276,
+   "flipped": false
+  },
+  "logit_margin_all_fg": {
+   "full_pool": 0.6487,
+   "conditional": 0.6696,
+   "flipped": false
+  },
+  "entropy": {
+   "full_pool": 0.659,
+   "conditional": 0.6762,
+   "flipped": true
+  },
+  "energy_all": {
+   "full_pool": 0.6302,
+   "conditional": 0.6447,
+   "flipped": true
+  },
+  "energy_fg": {
+   "full_pool": 0.5764,
+   "conditional": 0.5894,
+   "flipped": false
+  },
+  "max_fg_logit": {
+   "full_pool": 0.5591,
+   "conditional": 0.5722,
+   "flipped": false
+  },
+  "max_fg_prob": {
+   "full_pool": 0.6485,
+   "conditional": 0.6695,
+   "flipped": false
+  }
+ },
+ "univariate_frontier": [
+  {
+   "stat": "logit_margin_novel",
+   "budget": 100,
+   "thr": -1.4,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 250,
+   "thr": -2.536,
+   "rescue": 2
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 426,
+   "thr": -3.176,
+   "rescue": 2
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 500,
+   "thr": -3.401,
+   "rescue": 2
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 1000,
+   "thr": -4.286,
+   "rescue": 4
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 1593,
+   "thr": -4.984,
+   "rescue": 5
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 2000,
+   "thr": -5.359,
+   "rescue": 6
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 2454,
+   "thr": -5.698,
+   "rescue": 7
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 3000,
+   "thr": -6.016,
+   "rescue": 7
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 4000,
+   "thr": -6.496,
+   "rescue": 8
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 4102,
+   "thr": -6.532,
+   "rescue": 8
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 8000,
+   "thr": -7.757,
+   "rescue": 14
+  },
+  {
+   "stat": "logit_margin_novel",
+   "budget": 16000,
+   "thr": -9.274,
+   "rescue": 16
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 100,
+   "thr": -0.068,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 250,
+   "thr": -0.149,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 426,
+   "thr": -0.249,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 500,
+   "thr": -0.287,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 1000,
+   "thr": -0.548,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 1593,
+   "thr": -0.847,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 2000,
+   "thr": -1.036,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 2454,
+   "thr": -1.251,
+   "rescue": 0
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 3000,
+   "thr": -1.495,
+   "rescue": 1
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 4000,
+   "thr": -1.932,
+   "rescue": 1
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 4102,
+   "thr": -1.966,
+   "rescue": 1
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 8000,
+   "thr": -3.31,
+   "rescue": 5
+  },
+  {
+   "stat": "logit_margin_all_fg",
+   "budget": 16000,
+   "thr": -5.287,
+   "rescue": 9
+  },
+  {
+   "stat": "entropy",
+   "budget": 100,
+   "thr": 1.19,
+   "rescue": 0
+  },
+  {
+   "stat": "entropy",
+   "budget": 250,
+   "thr": 0.941,
+   "rescue": 1
+  },
+  {
+   "stat": "entropy",
+   "budget": 426,
+   "thr": 0.812,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 500,
+   "thr": 0.773,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 1000,
+   "thr": 0.694,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 1593,
+   "thr": 0.66,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 2000,
+   "thr": 0.627,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 2454,
+   "thr": 0.587,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 3000,
+   "thr": 0.528,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 4000,
+   "thr": 0.427,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 4102,
+   "thr": 0.415,
+   "rescue": 2
+  },
+  {
+   "stat": "entropy",
+   "budget": 8000,
+   "thr": 0.177,
+   "rescue": 7
+  },
+  {
+   "stat": "entropy",
+   "budget": 16000,
+   "thr": 0.039,
+   "rescue": 10
+  },
+  {
+   "stat": "energy_all",
+   "budget": 100,
+   "thr": -6.199,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_all",
+   "budget": 250,
+   "thr": -6.837,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_all",
+   "budget": 426,
+   "thr": -7.273,
+   "rescue": 1
+  },
+  {
+   "stat": "energy_all",
+   "budget": 500,
+   "thr": -7.413,
+   "rescue": 1
+  },
+  {
+   "stat": "energy_all",
+   "budget": 1000,
+   "thr": -8.123,
+   "rescue": 2
+  },
+  {
+   "stat": "energy_all",
+   "budget": 1593,
+   "thr": -8.676,
+   "rescue": 4
+  },
+  {
+   "stat": "energy_all",
+   "budget": 2000,
+   "thr": -8.988,
+   "rescue": 4
+  },
+  {
+   "stat": "energy_all",
+   "budget": 2454,
+   "thr": -9.254,
+   "rescue": 4
+  },
+  {
+   "stat": "energy_all",
+   "budget": 3000,
+   "thr": -9.545,
+   "rescue": 4
+  },
+  {
+   "stat": "energy_all",
+   "budget": 4000,
+   "thr": -9.987,
+   "rescue": 6
+  },
+  {
+   "stat": "energy_all",
+   "budget": 4102,
+   "thr": -10.027,
+   "rescue": 6
+  },
+  {
+   "stat": "energy_all",
+   "budget": 8000,
+   "thr": -11.202,
+   "rescue": 9
+  },
+  {
+   "stat": "energy_all",
+   "budget": 16000,
+   "thr": -12.706,
+   "rescue": 11
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 100,
+   "thr": 16.797,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 250,
+   "thr": 15.475,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 426,
+   "thr": 14.696,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 500,
+   "thr": 14.485,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 1000,
+   "thr": 13.574,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 1593,
+   "thr": 13.025,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 2000,
+   "thr": 12.75,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 2454,
+   "thr": 12.498,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 3000,
+   "thr": 12.247,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 4000,
+   "thr": 11.891,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 4102,
+   "thr": 11.86,
+   "rescue": 0
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 8000,
+   "thr": 10.977,
+   "rescue": 1
+  },
+  {
+   "stat": "energy_fg",
+   "budget": 16000,
+   "thr": 9.973,
+   "rescue": 5
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 100,
+   "thr": 16.757,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 250,
+   "thr": 15.376,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 426,
+   "thr": 14.667,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 500,
+   "thr": 14.413,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 1000,
+   "thr": 13.544,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 1593,
+   "thr": 12.988,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 2000,
+   "thr": 12.704,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 2454,
+   "thr": 12.463,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 3000,
+   "thr": 12.212,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 4000,
+   "thr": 11.851,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 4102,
+   "thr": 11.822,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 8000,
+   "thr": 10.942,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_logit",
+   "budget": 16000,
+   "thr": 9.92,
+   "rescue": 2
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 100,
+   "thr": 0.479,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 250,
+   "thr": 0.458,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 426,
+   "thr": 0.431,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 500,
+   "thr": 0.42,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 1000,
+   "thr": 0.356,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 1593,
+   "thr": 0.293,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 2000,
+   "thr": 0.256,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 2454,
+   "thr": 0.218,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 3000,
+   "thr": 0.18,
+   "rescue": 0
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 4000,
+   "thr": 0.125,
+   "rescue": 1
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 4102,
+   "thr": 0.121,
+   "rescue": 1
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 8000,
+   "thr": 0.035,
+   "rescue": 5
+  },
+  {
+   "stat": "max_fg_prob",
+   "budget": 16000,
+   "thr": 0.005,
+   "rescue": 9
+  }
+ ],
+ "cheapest_per_stat": {
+  "logit_margin_novel": {
+   "stat": "logit_margin_novel",
+   "budget": 16000,
+   "thr": -9.274,
+   "rescue": 16
+  },
+  "logit_margin_all_fg": {
+   "stat": "logit_margin_all_fg",
+   "budget": 16000,
+   "thr": -5.287,
+   "rescue": 9
+  },
+  "entropy": {
+   "stat": "entropy",
+   "budget": 16000,
+   "thr": 0.039,
+   "rescue": 10
+  },
+  "energy_all": {
+   "stat": "energy_all",
+   "budget": 16000,
+   "thr": -12.706,
+   "rescue": 11
+  },
+  "energy_fg": {
+   "stat": "energy_fg",
+   "budget": 16000,
+   "thr": 9.973,
+   "rescue": 5
+  },
+  "max_fg_logit": {
+   "stat": "max_fg_logit",
+   "budget": 16000,
+   "thr": 9.92,
+   "rescue": 2
+  },
+  "max_fg_prob": {
+   "stat": "max_fg_prob",
+   "budget": 16000,
+   "thr": 0.005,
+   "rescue": 9
+  }
+ },
+ "key_points": {
+  "margin_rescue5_budget": {
+   "stat": "logit_margin_novel",
+   "budget": 1593,
+   "thr": -4.984,
+   "rescue": 5
+  },
+  "margin_max_rescue_at_4102": {
+   "stat": "logit_margin_novel",
+   "budget": 4102,
+   "thr": -6.532,
+   "rescue": 8
+  },
+  "margin_at_2454": {
+   "stat": "logit_margin_novel",
+   "budget": 2454,
+   "thr": -5.698,
+   "rescue": 7
+  },
+  "margin_at_426": {
+   "stat": "logit_margin_novel",
+   "budget": 426,
+   "thr": -3.176,
+   "rescue": 2
+  }
+ },
+ "resample": {
+  "n_base_1x": 37,
+  "fates": {
+   "1.0": {
+    "bg_good": 37,
+    "_matched": 37,
+    "_rate_among_matched": 1.0
+   },
+   "2.0": {
+    "lost": 12,
+    "bg_good": 11,
+    "fg": 12,
+    "bg_bad": 2,
+    "_matched": 25,
+    "_rate_among_matched": 0.44
+   },
+   "4.0": {
+    "bg_bad": 3,
+    "lost": 12,
+    "bg_good": 8,
+    "fg": 14,
+    "_matched": 25,
+    "_rate_among_matched": 0.32
+   }
+  },
+  "rescued_any_scale": 15,
+  "still_unresolved_4x": 23
+ }
+}
