@@ -1,71 +1,62 @@
-# Paper 3 — released measurement artifacts (v1.2)
+# Paper 3 — measurement artifacts (release paper3-v1.2)
 
-This directory holds everything needed to reproduce, or to check, every number quoted in
-*Semantic–Localization Misalignment in Training-Free Few-Shot Detection: Phenomenon,
-Falsification, and Repair Ceiling*.
+Everything here is derived from one end-to-end execution of the pipeline on VOC07+12 with a
+torchvision TFA ResNet50-FPN detector (5-shot, split 1, 4,952 test images, top-300 proposals).
+Every number quoted in Sections 3–4 of the paper can be recomputed from these files.
 
-Release tag: `paper3-v1.2`.
+## results/
 
-## What is here
+| File | Content | Paper |
+|---|---|---|
+| `per_proposal.npz` | the arrays behind §4: 37×21 logits for the misaligned instances, 189,577×21 for the full FP pool, the background-argmax mask, image ids, and (semantic margin, rmag) for both sets | §4 |
+| `per_proposal_meta.json` | counts and alignment: 37 misaligned, 189,577 FP pool, 183,641 background-argmax subset, 939 images with novel GT, IoU thresholds | §4.0 |
+| `base_rates.json` | matched / background / background-with-good-localization by size, novel and base sides | §3.2, Table 1 |
+| `v12_corr.json` | corr(nsim−bsim, IoU) by size and class side | §3.2, Table 1 |
+| `resample_fates.csv` | per instance (51), at 1×/2×/4×: status, IoU, argmax — the raw table behind the four-fate split | §4.3, Fig. 3 |
+| `resample_summary.json` | the funnel (51 → 44 → 37) and the fate counts at 2× and 4× | §4.3, Fig. 3 |
+| `calibrator_result.json` | learned calibrator: S6 and S21, logistic and GBDT, in-domain 5-fold CV, novel-domain transfer, ΔAUROC with paired bootstrap | §4.1(5), Fig. 2b |
+| `calibrator_result_budget2405.json` | same at the budget matched to the pool's F2 rate (2,405) | §4.1(5) |
+| `calibrator_curve.csv` | rescue vs. FP budget | Fig. 2b |
+| `v12_numbers.json` | every count, margin, AUROC and rate quoted in §3–4, in one recomputation pass | §3–4 |
+| `v12_frontier.json` | rule frontiers: novel margin, all-foreground margin, global logit adjustment, semantic grid, three-signal conjunctions — all costed on the full FP pool | §4.1, Fig. 2b |
 
-| Path | Content |
-|---|---|
-| `results/per_proposal.npz` | 37 misaligned instances (`mis`, 37×21 logits), the full small-unmatched FP pool (`fp`, 189,577×21), the background-argmax mask (`fp_predbg`), per-proposal image ids, and the (semantic margin, rmag) pair for both sets |
-| `results/per_proposal_meta.json` | alignment metadata: n_mis, n_fp, conditional-pool size, image counts, IoU thresholds, alignment delta against the development run |
-| `results/base_rates.json` | misalignment and background rates by size for novel and base classes (Table 1 / Section 3.2) |
-| `results/probe_scale_resample_rerun.json` | genuine 2×/4× resampling, per instance: status, argmax, IoU at each scale (Section 4.3, Fig. 3) |
-| `results/calibrator_result.json` | learned calibrator, S6 and S21 feature sets, logistic and GBDT, in-domain 5-fold CV and novel-domain transfer, ΔAUROC with paired bootstrap (Section 4.1, Fig. 2b) |
-| `results/calibrator_result_budget2405.json` | same, at the budget matched to the pool's F2 rate (2,405 FPs) |
-| `results/calibrator_curve.csv` | rescue vs. FP budget curve, both feature sets and models |
-| `results/v12_numbers.json` | every count, margin, AUROC and rate quoted in Sections 3–4, recomputed from `per_proposal.npz` in one pass |
-| `results/v12_frontier.json` | rule frontiers (novel margin, all-foreground margin, global logit adjustment, semantic rule grid, three-signal conjunctions), all costed on the full FP pool |
-| `results/v12_corr.json` | corr(nsim−bsim, IoU) by size and class side (Table 1) |
-| `scripts/` | the pipeline that produced all of the above |
-| `preregistration_CN_frozen.md` | the criteria document, frozen 2026-11-29 22:15 (GMT+8) before any real result existed |
+## scripts/
 
-## How the numbers were produced
+`stage3_export.py` exports the per-proposal logits (the 37 × 21 and 189,577 × 21 arrays)
+from the forward cache; `stage3b_base_rates.py` produces the base-side rates from the same
+cache; `stage2b_resample.py` runs the genuine 2×/4× resampling; `stage4_calibrator.py` fits
+and transfers the calibrator under an image-disjoint split; `v12_numbers.py`,
+`v12_frontier.py`, `v12_corr.py`, `v12_auroc_delong.py` and `v12_resample_fates.py`
+recompute every reported statistic from the exported arrays and were used as the single
+source for the text; `v12_fig1_export.py` selects and exports the nine Fig. 1 panels.
 
-```
-stage1_fetch.py        download VOC07+12, unpack, verify 9,963 / 17,125 images
-stage2_train_forward.py  base training (10 epochs, protocol of the original run),
-                         5-shot fine-tuning (2,000 iters, lr 0.02), forward + CLIP cache
-stage2b_resample.py    genuine 2x / 4x resampling of the affected images
-stage3_export.py       export per-proposal logits (this file: per_proposal.npz)
-stage3b_base_rates.py  base-class and novel-class rates by size, same cache
-stage4_calibrator.py   learned calibrator, image-disjoint fit/transfer split
-v12_numbers.py         single source for every number in the text
-v12_frontier.py        rule frontiers, full-pool cost basis
-v12_corr.py            correlation table
-```
+## Reproducing
 
-`run_all.py` chains stages 1→2→2b→3→4 and is idempotent: re-running after an interruption
-resumes rather than restarts.
+`results/per_proposal.npz` (16.7 MB) is included, so every number in Sections 3–4 can be
+recomputed without rerunning a detector: `v12_numbers.py` and `v12_frontier.py` read it
+directly. What is *not* stored is the 737 MB forward cache, which a single pass of the
+detector over the 4,952 test images regenerates; `stage2_train_forward.py`,
+`stage3_export.py` and `stage3b_base_rates.py` then rebuild the arrays from it.
+`per_proposal_meta.json` records the difference between this run and the development run
+(37 vs 36 misaligned, 189,577 vs 193,426 FPs), so the numbers here can be checked against
+the ones quoted for the earlier run.
 
-## Two things a reader should know before recomputing
+## Two things to know before recomputing
 
-1. **Cost basis.** False-positive cost is counted on the **full** unmatched pool
-   (189,577), not on its background-argmax subset (183,641). Lowering a background
-   threshold admits false positives from every proposal, so the full pool is the honest
-   denominator; the subset is used only for the selection-corrected AUROC. Counting cost
-   on the subset instead inflates rescue roughly twofold (4/37 becomes 7/37 at the same
-   nominal budget). The pre-registered verdict (`CEILING_HOLDS`, rescue < 10) is unchanged
-   under either basis.
-2. **`novel_idx` convention.** `novel_idx = [15, 16, 17, 18, 19]` indexes **classes**
-   (0-based over the 20 foreground classes), so the corresponding columns of the 21-way
-   logit vector are `novel_idx + 1` (column 0 is background). Indexing the 21-vector
-   directly shifts every margin by one class and changes the mean from −11.21 to −11.29;
-   `v12_numbers.py` uses the `+1` convention.
+1. **Cost basis.** False-positive cost is counted on the **full** unmatched pool (189,577),
+   not on its background-argmax subset (183,641): lowering a background threshold admits
+   false positives from every proposal. The subset is used only for the selection-corrected
+   AUROC. Counting cost on the subset instead roughly doubles apparent rescue (4/37 → 7/37
+   at the same nominal budget). The pre-registered verdict (`CEILING_HOLDS`, rescue < 10)
+   is unchanged under either basis.
+2. **`novel_idx` convention.** `novel_idx = [15,16,17,18,19]` indexes *classes* (0-based
+   over the 20 foreground classes); the corresponding columns of the 21-way logit vector are
+   `novel_idx + 1`, because column 0 is background. Indexing the 21-vector directly shifts
+   every margin by one class (mean −11.21 becomes −11.29).
 
 ## Alignment with the development run
 
-The pipeline was executed twice. The development run (2026-11-24..28) gave 36 misaligned
-instances and an FP pool of 193,426; this replication gives 37 and 189,577 (−2.0%). All
-counts in Sections 3–4 of the paper are from this replication, except the forced-pooling
-measurement of Section 4.3 and the end-to-end mAP configurations of Section 4.4, which are
-marked in the text.
-
-## Not included
-
-The 737 MB image-level feature cache (`clip_fusion_cache_full.pt`) is not stored here; it
-is regenerated by `run_all.py`, and `per_proposal.npz` is the derived export that the paper
-actually uses.
+The pipeline was executed twice. The development run gave 36 misaligned instances and
+193,426 FPs; this replication gives 37 and 189,577 (−2.0%). Counts in §3–4 are from the
+replication, except the forced-pooling measurement (§4.3) and the end-to-end mAP
+configurations (§4.4), which are from the development run and marked as such in the text.

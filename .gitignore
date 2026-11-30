@@ -9,3 +9,8 @@ runs/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# local working tree of the replication run (datasets, weights, caches)
+rebuild_2026_11_29/
+# local annotation caches derived from the public VOC devkit
+/data/voc_ann*.json

@@ -1,0 +1,12 @@
+{
+ "unit": "counts of the 51 matched small-novel instances; fates of the 37 baseline misaligned",
+ "scales": {"1.0": {"n": 51, "matched": 51, "bg": 44, "bg_goodloc": 37},
+            "2.0": {"n": 51, "matched": 34, "bg": 16, "bg_goodloc": 12},
+            "4.0": {"n": 51, "matched": 35, "bg": 14, "bg_goodloc": 8}},
+ "rate_among_matched": {"1.0": 0.7255, "2.0": 0.3529, "4.0": 0.2286},
+ "fates_at_4x_from_37": {"foreground": 14, "background_good_localization": 8,
+                         "background_degraded_localization": 3, "coverage_lost": 12},
+ "rescued_at_2x_or_4x": 15,
+ "unresolved_at_4x": 23,
+ "judged_novel_among_51": {"1.0": 7, "2.0": 18, "4.0": 21}
+}
