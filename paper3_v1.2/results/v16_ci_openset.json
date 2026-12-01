@@ -1,0 +1,164 @@
+{
+  "source": "E:\\WorkBuddy\\spaces\\2026_11_18_08-47-15\\repo_scale-bounded-fsod-triage\\paper3_v1.2\\results\\per_proposal.npz",
+  "n_pos": 37,
+  "n_neg_full": 189577,
+  "n_neg_conditional": 183641,
+  "auroc": {
+    "novel_logit_margin": {
+      "full_pool": {
+        "auc": 0.7111,
+        "ci95": [
+          0.6222,
+          0.8
+        ]
+      },
+      "conditional": {
+        "auc": 0.7276,
+        "ci95": [
+          0.6378,
+          0.8173
+        ]
+      }
+    },
+    "MSP": {
+      "full_pool": {
+        "auc": 0.3564,
+        "ci95": [
+          0.2617,
+          0.451
+        ]
+      },
+      "conditional": {
+        "auc": 0.3391,
+        "ci95": [
+          0.2426,
+          0.4356
+        ]
+      }
+    },
+    "energy": {
+      "full_pool": {
+        "auc": 0.3698,
+        "ci95": [
+          0.2713,
+          0.4683
+        ]
+      },
+      "conditional": {
+        "auc": 0.3553,
+        "ci95": [
+          0.2558,
+          0.4549
+        ]
+      }
+    },
+    "max_logit": {
+      "full_pool": {
+        "auc": 0.3702,
+        "ci95": [
+          0.2718,
+          0.4686
+        ]
+      },
+      "conditional": {
+        "auc": 0.3555,
+        "ci95": [
+          0.2561,
+          0.455
+        ]
+      }
+    },
+    "max_fg_prob": {
+      "full_pool": {
+        "auc": 0.6485,
+        "ci95": [
+          0.5635,
+          0.7335
+        ]
+      },
+      "conditional": {
+        "auc": 0.6695,
+        "ci95": [
+          0.5817,
+          0.7572
+        ]
+      }
+    },
+    "entropy": {
+      "full_pool": {
+        "auc": 0.659,
+        "ci95": [
+          0.5703,
+          0.7476
+        ]
+      },
+      "conditional": {
+        "auc": 0.6762,
+        "ci95": [
+          0.5861,
+          0.7663
+        ]
+      }
+    }
+  },
+  "openset_baselines": {
+    "MSP": {
+      "conditional_pool": {
+        "auc_raw": 0.3391,
+        "ci95_raw": [
+          0.2426,
+          0.4356
+        ],
+        "auc_object_high": 0.6609,
+        "orientation": "lower = more object-like"
+      },
+      "full_pool": {
+        "auc_raw": 0.3564,
+        "ci95_raw": [
+          0.2617,
+          0.451
+        ],
+        "auc_object_high": 0.6436
+      }
+    },
+    "energy": {
+      "conditional_pool": {
+        "auc_raw": 0.3553,
+        "ci95_raw": [
+          0.2558,
+          0.4549
+        ],
+        "auc_object_high": 0.6447,
+        "orientation": "lower = more object-like"
+      },
+      "full_pool": {
+        "auc_raw": 0.3698,
+        "ci95_raw": [
+          0.2713,
+          0.4683
+        ],
+        "auc_object_high": 0.6302
+      }
+    },
+    "max_logit": {
+      "conditional_pool": {
+        "auc_raw": 0.3555,
+        "ci95_raw": [
+          0.2561,
+          0.455
+        ],
+        "auc_object_high": 0.6445,
+        "orientation": "lower = more object-like"
+      },
+      "full_pool": {
+        "auc_raw": 0.3702,
+        "ci95_raw": [
+          0.2718,
+          0.4686
+        ],
+        "auc_object_high": 0.6298
+      }
+    }
+  },
+  "A1_overlap_conditional_vs_full": true
+}
