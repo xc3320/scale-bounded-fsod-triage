@@ -1,4 +1,8 @@
-# Paper 3 — measurement artifacts (release paper3-v1.2)
+# Paper 3 — measurement artifacts (current release: tag `paper3-v1.4`)
+
+> **Version map (2026-12-01).** Manuscript package `v1.6` ↔ code/results tag `paper3-v1.4` ↔ frozen pre-registration `paper3-v1.3`.
+> 压缩包 v1.6 ↔ tag paper3-v1.4 ↔ 预注册 paper3-v1.3. The pre-registration is frozen and is *not* updated when the
+> manuscript advances; its SHA-256 is quoted in §4.0 of the paper.
 
 Everything here is derived from one end-to-end execution of the pipeline on VOC07+12 with a
 torchvision TFA ResNet50-FPN detector (5-shot, split 1, 4,952 test images, top-300 proposals).
@@ -20,6 +24,7 @@ Every number quoted in Sections 3–5 of the paper can be recomputed from these 
 | `v12_numbers.json` | every count, margin, AUROC and rate quoted in §3–4, in one recomputation pass | §3–4 |
 | `v12_frontier.json` | rule frontiers: novel margin, all-foreground margin, global logit adjustment, semantic grid, three-signal conjunctions — all costed on the full FP pool | §4.1, Fig. 2b |
 | `v12_prop2_corr.json` | Proposition 2 premise: corr(S, rmag) over the full bank (−0.0996, n=1,485,600) and the small subpopulation (+0.0994, n=205,999) | §5, Proposition 2 |
+| `v16_ci_openset.json` | DeLong 95% intervals for the novel-margin AUROC (conditional 0.7276 [0.6378, 0.8173]; full pool 0.7111 [0.6222, 0.8000]) and the three naive open-set scores (MSP, energy, max-logit), both pools | §4.1(2), Fig. 2, Table S6.1 |
 
 ## scripts/
 
@@ -27,7 +32,7 @@ Every number quoted in Sections 3–5 of the paper can be recomputed from these 
 from the forward cache; `stage3b_base_rates.py` produces the base-side rates from the same
 cache; `stage2b_resample.py` runs the genuine 2×/4× resampling; `stage4_calibrator.py` fits
 and transfers the calibrator under an image-disjoint split; `v12_numbers.py`,
-`v12_frontier.py`, `v12_corr.py`, `v12_prop2_corr.py` (needs the forward cache, like all cache-based probes), `v12_auroc_delong.py` and `v12_resample_fates.py`
+`v12_frontier.py`, `v12_corr.py`, `v12_prop2_corr.py` (needs the forward cache, like all cache-based probes), `v12_auroc_delong.py`, `v16_ci_openset.py` (DeLong intervals and the open-set score baselines) and `v12_resample_fates.py`
 recompute every reported statistic from the exported arrays and were used as the single
 source for the text; `v12_fig1_export.py` selects and exports the nine Fig. 1 panels.
 
