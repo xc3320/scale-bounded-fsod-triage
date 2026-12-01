@@ -1,7 +1,7 @@
 # Paper 3 — measurement artifacts (current release: tag `paper3-v1.4`)
 
-> **Version map (2026-12-01).** Manuscript package `v1.6` ↔ code/results tag `paper3-v1.4` ↔ frozen pre-registration `paper3-v1.3`.
-> 压缩包 v1.6 ↔ tag paper3-v1.4 ↔ 预注册 paper3-v1.3. The pre-registration is frozen and is *not* updated when the
+> **Version map (2026-12-01).** Manuscript package `v1.7` (journal-format revision of `v1.6`; citation markers only) ↔ code/results tag `paper3-v1.4` ↔ frozen pre-registration `paper3-v1.3`.
+> 压缩包 v1.7（v1.6 的期刊格式修订，仅改引用标记）↔ tag paper3-v1.4 ↔ 预注册 paper3-v1.3. The pre-registration is frozen and is *not* updated when the
 > manuscript advances; its SHA-256 is quoted in §4.0 of the paper.
 
 Everything here is derived from one end-to-end execution of the pipeline on VOC07+12 with a
