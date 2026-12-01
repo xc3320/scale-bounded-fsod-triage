@@ -1,7 +1,7 @@
 # Paper 3 — measurement artifacts (current release: tag `paper3-v1.4`)
 
-> **Version map (2026-12-01).** Manuscript package `v1.7` (journal-format revision of `v1.6`: citation markers, status-tag form, and one definition wording, `is` → `labels a`; `v1.9` = `v1.8` + native Word equations, no data change) ↔ code/results tag `paper3-v1.4` ↔ frozen pre-registration `paper3-v1.3`.
-> 压缩包 v1.7（v1.6 的期刊格式修订：引用标记 + 状态标签形态 + 一处定义句用词 is→labels a）↔ tag paper3-v1.4 ↔ 预注册 paper3-v1.3. The pre-registration is frozen and is *not* updated when the
+> **Version map (2026-12-01).** Manuscript package `v1.10` (final pre-submission revision; no data change) ↔ code/results tag `paper3-v1.4` ↔ frozen pre-registration `paper3-v1.3`. Text-level changes in `v1.10`, enumerated: one arithmetic correction `59.5%` → `62.2%` (= 23/37, a residue of the earlier 22/37 denominator); one statistic named and defined in §4.1 that had already been computed here and plotted in Fig. 2(a) since v1.3 (`all-foreground logit margin` = `fgb.max(1) - bg`, AUROC 0.6696 — see `scripts/v12_auroc_ci.py`), its caption count corrected from six to seven; the two affiliations merged into one institution line; section headings given their correct outline level; ASCII quotes replaced by typographic quotes; supplement tables renumbered S1–S6 to match the citations in the manuscript and rebuilt without vertical rules.
+> 压缩包 v1.10（最终投稿版，无数据改动）↔ tag paper3-v1.4 ↔ 预注册 paper3-v1.3。v1.10 的文字层改动逐条列明：一处算术更正 59.5%→62.2%（= 23/37，22/37 旧分母的残渣）；§4.1 补上一条自 v1.3 起就已计算并画进 Fig. 2(a) 的统计量的名称与定义（`all-foreground logit margin` = `fgb.max(1) - bg`，AUROC 0.6696，见 `scripts/v12_auroc_ci.py`），题注计数由六改七；两条单位合并为一条机构行；节标题补齐大纲级别；直引号改弯引号；补充材料表号改为 S1–S6 以对齐正文引用，并去掉竖线。 The pre-registration is frozen and is *not* updated when the
 > manuscript advances; its SHA-256 is quoted in §4.0 of the paper.
 
 Everything here is derived from one end-to-end execution of the pipeline on VOC07+12 with a
