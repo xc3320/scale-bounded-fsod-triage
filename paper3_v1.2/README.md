@@ -2,7 +2,7 @@
 
 Everything here is derived from one end-to-end execution of the pipeline on VOC07+12 with a
 torchvision TFA ResNet50-FPN detector (5-shot, split 1, 4,952 test images, top-300 proposals).
-Every number quoted in Sections 3–4 of the paper can be recomputed from these files.
+Every number quoted in Sections 3–5 of the paper can be recomputed from these files.
 
 ## results/
 
@@ -19,6 +19,7 @@ Every number quoted in Sections 3–4 of the paper can be recomputed from these 
 | `calibrator_curve.csv` | rescue vs. FP budget | Fig. 2b |
 | `v12_numbers.json` | every count, margin, AUROC and rate quoted in §3–4, in one recomputation pass | §3–4 |
 | `v12_frontier.json` | rule frontiers: novel margin, all-foreground margin, global logit adjustment, semantic grid, three-signal conjunctions — all costed on the full FP pool | §4.1, Fig. 2b |
+| `v12_prop2_corr.json` | Proposition 2 premise: corr(S, rmag) over the full bank (−0.0996, n=1,485,600) and the small subpopulation (+0.0994, n=205,999) | §5, Proposition 2 |
 
 ## scripts/
 
@@ -26,14 +27,16 @@ Every number quoted in Sections 3–4 of the paper can be recomputed from these 
 from the forward cache; `stage3b_base_rates.py` produces the base-side rates from the same
 cache; `stage2b_resample.py` runs the genuine 2×/4× resampling; `stage4_calibrator.py` fits
 and transfers the calibrator under an image-disjoint split; `v12_numbers.py`,
-`v12_frontier.py`, `v12_corr.py`, `v12_auroc_delong.py` and `v12_resample_fates.py`
+`v12_frontier.py`, `v12_corr.py`, `v12_prop2_corr.py` (needs the forward cache, like all cache-based probes), `v12_auroc_delong.py` and `v12_resample_fates.py`
 recompute every reported statistic from the exported arrays and were used as the single
 source for the text; `v12_fig1_export.py` selects and exports the nine Fig. 1 panels.
 
 ## Reproducing
 
-`results/per_proposal.npz` (16.7 MB) is included, so every number in Sections 3–4 can be
-recomputed without rerunning a detector: `v12_numbers.py` and `v12_frontier.py` read it
+`results/per_proposal.npz` (16.7 MB) is included, so every number in Sections 3–5 can be
+recomputed from the exported arrays without rerunning a detector (the Prop 2
+correlation additionally needs the regenerable forward cache; its result is
+frozen in `v12_prop2_corr.json`): `v12_numbers.py` and `v12_frontier.py` read it
 directly. What is *not* stored is the 737 MB forward cache, which a single pass of the
 detector over the 4,952 test images regenerates; `stage2_train_forward.py`,
 `stage3_export.py` and `stage3b_base_rates.py` then rebuild the arrays from it.

@@ -1,0 +1,10 @@
+{
+ "full_bank": {
+  "n": 1485600,
+  "corr_S_rmag": -0.0996
+ },
+ "small_subpopulation": {
+  "n": 205999,
+  "corr_S_rmag": 0.0994
+ }
+}
